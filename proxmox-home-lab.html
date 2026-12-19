@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="James Davis IV’s Proxmox home lab: tested container recovery, group-based access, and ticket privacy in a Flask support portal.">
+<title>From Proxmox to a working IT support portal | James Davis IV</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><span class="sig" aria-hidden="true">&gt;_</span>James Davis IV</a><nav aria-label="Main"><a href="index.html#writeups">Write-ups</a><a href="index.html#about">About</a></nav></div></header>
+<main class="wrap post" id="main"><article>
+<a class="back" href="index.html#writeups">← All write-ups</a>
+<header class="post-header">
+<p class="eyebrow">Lab 03 / Infrastructure &amp; IT support</p>
+<h1>From Proxmox to a working IT support portal</h1>
+<p class="byline">By James Davis IV · Home lab</p>
+<p class="lede">A backup isn’t proof you can recover. A hidden ticket isn’t proof it’s private. I built a Proxmox home lab and an IT support portal to test both.</p>
+</header>
+<nav class="toc" aria-label="In this write-up"><strong>In this write-up</strong><ul>
+<li><a href="#recovery">Recovery</a></li>
+<li><a href="#access">Access management</a></li>
+<li><a href="#privacy">Ticket privacy</a></li>
+</ul></nav>
+<h2 id="recovery">01. Recovery</h2>
+<p>I backed up a Linux container, restored it as a separate instance, and used <code>curl</code> to verify that its Nginx service still responded. In a separate troubleshooting exercise, package updates failed because the Proxmox host clock was behind. Checking the host and container clocks helped me find the cause instead of chasing a problem with the package repository.</p>
+<h2 id="access">02. Access management</h2>
+<p>I walked a test employee through joining, changing roles, and leaving. As an auditor, the user could see the container but couldn’t start or shut it down. After I moved the account to the operators group, both actions worked and appeared in the task history. I then disabled the account, verified it couldn’t sign in, removed its group membership, and checked for direct permissions. I wrote a shell script to record users, groups, permissions, and disabled accounts in a dated report.</p>
+<h2 id="privacy">03. Ticket privacy</h2>
+<p>I built a small service desk in Flask and SQLite. Employees could submit tickets and follow their status; technicians could see and update tickets from both test employees. The test I cared about most: could one employee comment on another employee’s ticket? The server returned <strong>403 Forbidden</strong>. That showed the server rejected the request I tested, not just that the ticket was hidden from the page. I also restarted the service and verified that the comments were still there.</p>
+<h2>What I took away</h2>
+<p>The setup is only half the job. The other half is collecting evidence that recovery, permissions, and data persistence work the way you expect.</p>
+<a class="end" href="index.html#writeups">← Back to all write-ups</a>
+</article></main>
+<footer class="foot"><div class="wrap"><span>James Davis IV · Cybersecurity Field Notes</span><a href="https://www.linkedin.com/in/james-davis-iv-3590b0283/">LinkedIn</a></div></footer>
+</body>
+</html>
