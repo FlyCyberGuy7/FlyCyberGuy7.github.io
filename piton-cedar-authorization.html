@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="James Davis IV’s ECU field notes on Cedar authorization, Proxmox, and IoT inventory for PiTON.">
+<title>Building least-privilege access for PiTON | James Davis IV</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><span class="sig" aria-hidden="true">&gt;_</span>James Davis IV</a><nav aria-label="Main"><a href="index.html#writeups">Write-ups</a><a href="index.html#about">About</a></nav></div></header>
+<main class="wrap post" id="main"><article>
+<a class="back" href="index.html#writeups">← All write-ups</a>
+<header class="post-header">
+<p class="eyebrow">Lab 02 / IoT &amp; authorization</p>
+<h1>Building least-privilege access for PiTON</h1>
+<p class="byline">By James Davis IV · ECU Center for IoT Engineering and Innovation · December 2026</p>
+<p class="lede">In my Entra lab, I asked which role would let a test user do a specific task. As a research assistant at ECU, I got to look at the same question from the application side: what should an identity be allowed to do inside PiTON once it has signed in?</p>
+</header>
+<nav class="toc" aria-label="In this write-up"><strong>In this write-up</strong><ul>
+<li><a href="#cedar">Designing access rules with Cedar</a></li>
+<li><a href="#lab">Provisioning the IAM-Vault VM</a></li>
+<li><a href="#inventory">Tracking the devices behind the software</a></li>
+<li><a href="#next">What I’d test next</a></li>
+</ul></nav>
+<h2 id="cedar">01. Designing access rules with Cedar</h2>
+<p>I designed an authorization layer for PiTON as part of its defense in depth. Signing in establishes who is making a request. Authorization answers the next question: whether that identity is allowed to take that action on that resource.</p>
+<p>I wrote Cedar policies and schemas to make that distinction explicit. The schema describes the types of identities, actions, and resources the policy can refer to. The policies express which combinations are permitted. A useful way to think about it: being allowed to view a resource doesn’t have to mean being allowed to change it. That’s an illustration of least privilege, not an example from PiTON’s internal policy.</p>
+<h2 id="lab">02. Provisioning the IAM-Vault VM</h2>
+<p>I provisioned an IAM-Vault virtual machine on Proxmox in ECU’s IoT engineering lab. I also tracked changes to the Cedar policies and schemas in GitHub. Version history makes it possible to review exactly what changed in an access rule rather than relying on memory.</p>
+<h2 id="inventory">03. Tracking the devices behind the software</h2>
+<p>I helped track IoT devices for PiTON, label packages, and organize lab equipment. The inventory work made the infrastructure side tangible: the team needs to know what equipment it has before it can manage it consistently.</p>
+<h2 id="next">What I’d test next</h2>
+<p>I’d write a small test matrix that covers both sides of each access rule: one request the policy should allow and a similar request it should deny. I’d then validate policy changes against the schema and rerun those cases after each change. A valid policy can still express the wrong rule, so I’d check both the policy’s structure and its decisions.</p>
+<h2>References</h2>
+<ul><li><a href="https://docs.cedarpolicy.com/overview/terminology.html">Cedar: terms and concepts</a></li><li><a href="https://docs.cedarpolicy.com/policies/validation.html">Cedar: policy validation against a schema</a></li></ul>
+<a class="end" href="index.html#writeups">← Back to all write-ups</a>
+</article></main>
+<footer class="foot"><div class="wrap"><span>James Davis IV · Cybersecurity Field Notes</span><a href="https://www.linkedin.com/in/james-davis-iv-3590b0283/">LinkedIn</a></div></footer>
+</body>
+</html>
