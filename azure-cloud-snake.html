@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="How I helped build a college cloud-security lab with Azure Container Apps, passwordless GitHub deployments, and an internal leaderboard.">
+<title>Cloud Snake: Building a reusable Azure security lab | James Davis IV</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><span class="sig" aria-hidden="true">&gt;_</span>James Davis IV</a><nav aria-label="Main"><a href="index.html#writeups">Write-ups</a><a href="index.html#about">About</a></nav></div></header>
+<main class="wrap post" id="main"><article>
+<a class="back" href="index.html#writeups">← All write-ups</a>
+<header class="post-header">
+<p class="eyebrow">Lab 04 / Azure &amp; cloud security</p>
+<h1>Cloud Snake: Building a reusable Azure security lab</h1>
+<p class="byline">By James Davis IV · Cloud lab</p>
+<p class="lede">I’m helping a college professor build an Azure environment that other colleges can use for hands-on cloud security labs. We wanted students to have a real application to deploy, troubleshoot, and secure. So we started with something simple to pick up: a multiplayer Snake game that runs in the browser.</p>
+</header>
+<nav class="toc" aria-label="In this write-up"><strong>In this write-up</strong><ul>
+<li><a href="#deploy">Deploying without a stored Azure password</a></li>
+<li><a href="#leaderboard">Keeping the game public and the leaderboard internal</a></li>
+<li><a href="#performance">Measuring what got faster</a></li>
+<li><a href="#classroom">What students could practice next</a></li>
+</ul></nav>
+<h2 id="deploy">Deploying without a stored Azure password</h2>
+<p>I deployed the game to Azure Container Apps and used Azure Container Registry to store its images. With GitHub Actions, a code change can trigger a build, push the image to the registry, and deploy a new revision.</p>
+<p>The most useful troubleshooting came when GitHub Actions couldn’t sign in to Azure. The repository identity in the GitHub workflow didn’t match what Microsoft Entra ID was configured to trust. Once I fixed that mismatch, the pipeline could authenticate through OpenID Connect (OIDC) without a stored Azure client secret in GitHub. Azure role assignments controlled what the deployment identity could do, and I configured managed identities for access from Azure resources.</p>
+<p>That’s the lesson I’d give students first: when a deployment fails, check <strong>who is signing in</strong> before changing <strong>what they’re allowed to do</strong>. Those are two different problems.</p>
+<h2 id="leaderboard">Keeping the game public and the leaderboard internal</h2>
+<p>Players can join from a desktop or phone, but the leaderboard runs as a separate, internal container app. The game can reach it without exposing the leaderboard service directly to the internet.</p>
+<p>The leaderboard is deployed, but durable storage is still pending. I hit an Azure subscription restriction that requires an administrator to register the Storage resource provider. That makes for another useful lab lesson: having permission to deploy an app doesn’t mean you have permission to configure everything its subscription needs.</p>
+<h2 id="performance">Measuring what got faster</h2>
+<p>I reduced artwork file sizes by about <strong>73%</strong> and changed when images, scripts, and fonts load. In the mobile Lighthouse runs I recorded, Largest Contentful Paint dropped from <strong>2.6–2.8 seconds to 1.7–1.9 seconds</strong>. I also kept one game replica running to reduce cold starts and added health endpoints and a Log Analytics workspace as a starting point for monitoring.</p>
+<h2 id="classroom">What students could practice next</h2>
+<p>A first exercise could have students trace three things: what a player can reach, what GitHub Actions can deploy, and what the game can access once it’s running. From there, they could verify a deployment in the logs and explain why the leaderboard isn’t exposed publicly.</p>
+<p>The game and deployment pipeline are working. The next steps are durable leaderboard storage, monitoring alerts, and an instructor guide so another college can run the lab without having to recreate the setup from scratch.</p>
+<p><a href="https://ca-cloud-snake.calmpond-695594a5.eastus.azurecontainerapps.io/">Play Cloud Snake</a> · <a href="https://github.com/rftheisen/azure-container-starter">View the GitHub project</a></p>
+<a class="end" href="index.html#writeups">← Back to all write-ups</a>
+</article></main>
+<footer class="foot"><div class="wrap"><span>James Davis IV · Cybersecurity Field Notes</span><a href="https://www.linkedin.com/in/james-davis-iv-3590b0283/">LinkedIn</a></div></footer>
+</body>
+</html>
