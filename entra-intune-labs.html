@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="How I tested Entra ID provisioning and permissions, then troubleshot a Win32 app assignment in Intune.">
+<title>My first Entra ID and Intune labs | James Davis IV</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="sig" aria-hidden="true">&gt;_</span>James Davis IV</a><nav aria-label="Main"><a href="../index.html#writeups">Write-ups</a><a href="../index.html#about">About</a></nav></div></header>
+<main class="wrap post" id="main"><article>
+<a class="back" href="../index.html#writeups">← All write-ups</a>
+<header class="post-header"><p class="eyebrow">Lab 01 / Identity &amp; endpoints</p><h1>My first Entra ID and Intune labs</h1><p class="byline">By James Davis IV · Windows 11 VM and lab tenant</p><p class="lede">I built a Windows 11 VM to see how far I could get with Microsoft Entra ID and Intune before I ran into something I didn’t understand. Two things made me stop and look closer: an admin action I didn’t have permission to perform and a Win32 app that didn’t install. Neither problem was fixed by trying the same thing again. I had to figure out who had access and what the configuration was targeting.</p></header>
+<nav class="toc" aria-label="In this write-up"><strong>In this write-up</strong><ul><li><a href="#01-entra-id-from-account-setup-to-permissions">01. Entra ID: from account setup to permissions</a></li><li><a href="#02-microsoft-graph-signed-in-doesn-t-mean-authorized">02. Microsoft Graph: signed in doesn’t mean authorized</a></li><li><a href="#03-intune-troubleshooting-a-win32-app-assignment">03. Intune: troubleshooting a Win32 app assignment</a></li><li><a href="#what-i-d-test-next">What I’d test next</a></li><li><a href="#references">References</a></li></ul></nav>
+<h2 id="01-entra-id-from-account-setup-to-permissions">01. Entra ID: from account setup to permissions</h2>
+<p>I built the Windows 11 VM and joined it to my lab’s Entra tenant. Then I provisioned test users and worked through tasks an IT team handles regularly: first sign-in, password resets, and changes to group membership. Creating the user was only the first step. I still had to verify that the account could sign in and check what access it had after changes.</p>
+<p>The part that surprised me was how specific the admin permissions could be. I used Privileged Identity Management (PIM) to activate administrator roles, assigned roles to a test account, and investigated which role allowed which action. I stopped treating “admin” like one all-purpose level of access. My question became: <strong>What am I trying to change, and which role allows that specific action?</strong></p>
+<h2 id="02-microsoft-graph-signed-in-doesn-t-mean-authorized">02. Microsoft Graph: signed in doesn’t mean authorized</h2>
+<p>In Microsoft Graph Explorer, I first verified which account was signed in. Then I created test users after granting the required delegated permission. Those were two separate checks: confirming the identity behind the request and confirming that the request had the permission it needed.</p>
+<p>That distinction is what I’d check first if another operation fails. A successful sign-in tells me who I am. It doesn’t tell me I can perform every directory action.</p>
+<h2 id="03-intune-troubleshooting-a-win32-app-assignment">03. Intune: troubleshooting a Win32 app assignment</h2>
+<p>On the endpoint side, I configured Windows Local Administrator Password Solution (LAPS) and update rings. LAPS helps manage local administrator passwords, while update rings define how Windows updates roll out. The Win32 app deployment gave me the clearest troubleshooting example.</p>
+<p>The app didn’t install with my original device-targeted assignment. I switched the assignment to user targeting and verified that the app installed. That doesn’t mean user targeting is always the fix. It was what worked in my lab, and it taught me to check <strong>who or what the app is assigned to</strong> before rebuilding the package.</p>
+<h2 id="what-i-d-test-next">What I’d test next</h2>
+<p>I’d test user and device targeting side by side, change only one variable at a time, and record what Intune reports alongside what I see on the VM. I’d also build a small table of Entra admin tasks and the roles needed for each. The goal is to be able to explain not just that a change worked, but why.</p>
+<h2 id="references">References</h2>
+<ul><li><a href="https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-activate-role">Microsoft Learn: Activate a role in PIM</a></li><li><a href="https://learn.microsoft.com/en-us/graph/api/user-post-users?view=graph-rest-1.0">Microsoft Learn: Create a user with Microsoft Graph</a></li><li><a href="https://learn.microsoft.com/en-us/intune/app-management/deployment/add-win32">Microsoft Learn: Add and assign Win32 apps in Intune</a></li><li><a href="https://learn.microsoft.com/en-us/intune/device-security/laps/deploy-policy">Microsoft Learn: Deploy Windows LAPS policy</a></li></ul>
+<a class="end" href="../index.html#writeups">← Back to all write-ups</a>
+</article></main>
+<footer class="foot"><div class="wrap"><span>James Davis IV · Cybersecurity Field Notes</span><a href="https://www.linkedin.com/in/james-davis-iv-3590b0283/">LinkedIn</a></div></footer>
+</body>
+</html>
