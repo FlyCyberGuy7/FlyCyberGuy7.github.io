@@ -8,3 +8,15 @@ a{color:var(--accent);text-underline-offset:.22em}a:hover{text-decoration-thickn
 .post{max-width:49rem;padding-top:clamp(1.8rem,5vw,3rem)}.post h1{font-size:clamp(2.35rem,6.5vw,4.25rem)}.post-header{padding-bottom:1.5rem;border-bottom:1px solid var(--line)}.byline{color:var(--muted);font-size:.92rem}.toc{padding:.8rem 1.1rem;margin-block:1.8rem 2.2rem;border:1px solid var(--line);border-radius:.3rem;background:var(--panel);font-size:.93rem}.toc strong{font-family:var(--mono)}.toc ul{margin:.4rem 0;padding-left:1.3rem}.post h2{margin-top:2.05em;scroll-margin-top:1rem}.post p,.post li{max-width:69ch}.post p{margin-block:.9rem}.post .back{display:inline-block;margin-bottom:1.15rem}.post .end{display:inline-block;margin-top:2rem}.post li+li{margin-top:.3rem}@media(max-width:450px){.wrap{width:calc(100% - 2rem)}.top nav{gap:.8rem}}
 
 .card + .card{margin-top:1rem}
+
+/* Site-wide page-view badge and community section */
+.top .view-counter{margin-inline-start:auto;display:inline-flex;align-items:center;line-height:1;flex:0 0 auto}
+.view-counter img{display:block;height:20px;width:auto;max-width:100%}
+.top nav{flex-wrap:wrap;align-items:center;gap:clamp(.8rem,2vw,1.25rem)}
+.comments{max-width:53rem;margin-top:3.5rem;padding:clamp(1.15rem,4vw,2rem);background:var(--panel);border:1px solid var(--line);border-radius:.35rem;scroll-margin-top:1rem}
+.comments p,.post-comments p{color:var(--muted);max-width:62ch}
+.comments .discussion-link{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:650}
+.comments .comment-note{font-size:.85rem}
+.post-comments{border-top:1px solid var(--line);margin-top:2.5rem}
+.foot small{font-size:.76rem}
+@media(max-width:640px){.top .wrap{gap:.65rem}.top .brand{order:0}.top .view-counter{order:1;margin-inline-start:auto}.top nav{order:2;flex-basis:100%;justify-content:flex-start}.foot .wrap{gap:.5rem}}

@@ -1,6 +1,6 @@
 # Cybersecurity Field Notes
 
-A static GitHub Pages blog by James Davis IV. There is no package install, build command, or analytics script.
+A static GitHub Pages blog by James Davis IV. There is no package install or build command. The header contains a shared Hits.sh image badge for an approximate site-wide page-view count, beginning December 29, 2026 (not unique visitors or historical data). All current pages use the same badge URL. The homepage links to GitHub Discussions for public reader feedback.
 
 ## Preview
 
